@@ -1,0 +1,11 @@
+@model Exhibit
+@{ ViewData["Title"] = "Изтриване на експонат"; }
+<h1>@ViewData["Title"]</h1>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="alert alert-warning">Сигурни ли сте, че искате да изтриете „@Model.Name“? Това действие е необратимо.</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger" >Потвърди изтриването</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+</form>

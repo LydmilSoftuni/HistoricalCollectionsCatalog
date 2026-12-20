@@ -1,7 +1,45 @@
-@{
-    ViewData["Title"] = "Начало";
-}
-<div class="text-center">
-    <h1 class="display-4">HistoryCatalog</h1>
-    <p>Дигитален каталог за музейни и училищни исторически колекции</p>
+@model HomeViewModel
+@{ ViewData["Title"] = "Начало"; }
+<section class="catalog-hero p-4 p-md-5 mb-4 rounded-3">
+    <p class="text-uppercase small fw-semibold">Историята в нашите колекции</p>
+    <h1 class="display-5 fw-bold">Дигитален каталог</h1>
+    <p class="lead">Открийте музейни и училищни исторически колекции, техните експонати и историите, които съхраняват.</p>
+    <a asp-controller="Exhibits" asp-action="Index" class="btn btn-primary btn-lg">Разгледай експонатите</a>
+</section>
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <article class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h4">Институции</h2>
+                <p>Музеите и училищата, които пазят историческото наследство.</p>
+                <p class="text-muted">Общо: @Model.InstitutionCount</p>
+                <a asp-controller="Institutions" asp-action="Index" class="btn btn-outline-primary mt-auto">Разгледай институциите</a>
+            </div>
+        </article>
+    </div>
+    <div class="col-md-4">
+        <article class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h4">Колекции</h2>
+                <p>Исторически сбирки, съхранявани от всяка институция.</p>
+                <p class="text-muted">Общо: @Model.CollectionCount</p>
+                <a asp-controller="Collections" asp-action="Index" class="btn btn-outline-primary mt-auto">Разгледай колекциите</a>
+            </div>
+        </article>
+    </div>
+    <div class="col-md-4">
+        <article class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h4">Експонати</h2>
+                <p>Предмети и свидетелства за миналото, подредени по категория и период.</p>
+                <p class="text-muted">Общо: @Model.ExhibitCount</p>
+                <a asp-controller="Exhibits" asp-action="Index" class="btn btn-outline-primary mt-auto">Разгледай експонатите</a>
+            </div>
+        </article>
+    </div>
 </div>
+<section>
+    <h2 class="h4">Добавяне към каталога</h2>
+    <p>Започнете с институция, създайте нейна колекция и добавете експонати. Преди първия експонат въведете категория и исторически период.</p>
+    <a asp-controller="Institutions" asp-action="Create" class="btn btn-primary">Добави институция</a>
+</section>

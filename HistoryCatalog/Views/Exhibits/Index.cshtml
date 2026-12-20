@@ -1,0 +1,36 @@
+@model IEnumerable<Exhibit>
+@{ ViewData["Title"] = "Експонати"; }
+<div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+    <h1>Експонати</h1>
+    <a asp-action="Create" class="btn btn-primary">Добави експонат</a>
+</div>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Все още няма добавени записи.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Име</th><th>Колекция</th><th>Категория</th><th>Исторически период</th><th>Действия</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@item.Id">@item.Name</a></td>
+                    
+                    <td><a asp-controller="Collections" asp-action="Details" asp-route-id="@item.CollectionId">@item.Collection.Name</a></td>
+                    <td><a asp-controller="Categories" asp-action="Details" asp-route-id="@item.CategoryId">@item.Category.Name</a></td>
+                    <td><a asp-controller="HistoricalPeriods" asp-action="Details" asp-route-id="@item.HistoricalPeriodId">@item.HistoricalPeriod.Name</a></td>
+                    
+                    <td class="text-nowrap">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Подробности</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Редактиране</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Изтриване</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

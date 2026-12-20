@@ -1,0 +1,37 @@
+@model Exhibit
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="CollectionId" class="form-label"></label>
+    <select asp-for="CollectionId" asp-items="ViewBag.CollectionId" class="form-select">
+        <option value="">-- Изберете --</option>
+    </select>
+    <span asp-validation-for="CollectionId" class="text-danger"></span>
+    <div class="form-text">При липса на запис добавете го от <a asp-controller="Collections" asp-action="Create">колекции</a>.</div>
+</div>
+<div class="mb-3">
+    <label asp-for="CategoryId" class="form-label"></label>
+    <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-select">
+        <option value="">-- Изберете --</option>
+    </select>
+    <span asp-validation-for="CategoryId" class="text-danger"></span>
+    <div class="form-text">При липса на запис добавете го от <a asp-controller="Categories" asp-action="Create">категории</a>.</div>
+</div>
+<div class="mb-3">
+    <label asp-for="HistoricalPeriodId" class="form-label"></label>
+    <select asp-for="HistoricalPeriodId" asp-items="ViewBag.HistoricalPeriodId" class="form-select">
+        <option value="">-- Изберете --</option>
+    </select>
+    <span asp-validation-for="HistoricalPeriodId" class="text-danger"></span>
+    <div class="form-text">При липса на запис добавете го от <a asp-controller="HistoricalPeriods" asp-action="Create">исторически периоди</a>.</div>
+</div>

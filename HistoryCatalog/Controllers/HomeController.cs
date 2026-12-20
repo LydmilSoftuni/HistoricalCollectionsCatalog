@@ -1,23 +1,29 @@
 using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+using HistoryCatalog.Data;
 using HistoryCatalog.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace HistoryCatalog.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
+    private readonly ApplicationDbContext _context;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(ApplicationDbContext context)
     {
-        _logger = logger;
+        _context = context;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        return View(new HomeViewModel
+        {
+            InstitutionCount = await _context.Institutions.CountAsync(),
+            CollectionCount = await _context.Collections.CountAsync(),
+            ExhibitCount = await _context.Exhibits.CountAsync()
+        });
     }
-
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
@@ -25,4 +31,3 @@ public class HomeController : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }
-

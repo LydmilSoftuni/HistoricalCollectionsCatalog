@@ -4,7 +4,14 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetValueMustNotBeNullAccessor(_ => "Полето е задължително.");
+    messages.SetAttemptedValueIsInvalidAccessor((_, field) => $"Невалидна стойност за „{field}“.");
+    messages.SetValueMustBeANumberAccessor(field => $"Въведете число за „{field}“.");
+    messages.SetNonPropertyAttemptedValueIsInvalidAccessor(_ => "Въведете валидна стойност.");
+});
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 

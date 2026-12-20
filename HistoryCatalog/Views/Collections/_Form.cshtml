@@ -1,0 +1,21 @@
+@model Collection
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="InstitutionId" class="form-label"></label>
+    <select asp-for="InstitutionId" asp-items="ViewBag.InstitutionId" class="form-select">
+        <option value="">-- Изберете --</option>
+    </select>
+    <span asp-validation-for="InstitutionId" class="text-danger"></span>
+    <div class="form-text">При липса на запис добавете го от <a asp-controller="Institutions" asp-action="Create">институции</a>.</div>
+</div>

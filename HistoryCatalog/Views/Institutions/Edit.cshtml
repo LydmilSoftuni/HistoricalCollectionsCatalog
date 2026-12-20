@@ -1,0 +1,12 @@
+@model Institution
+@{ ViewData["Title"] = "Редактиране на институция"; }
+<h1>@ViewData["Title"]</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="catalog-form">
+    <input asp-for="Id" type="hidden" />
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Запази</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,4 +1,10 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+// Български съобщения за допълнителните клиентски проверки.
+if (window.jQuery && jQuery.validator) {
+    jQuery.extend(jQuery.validator.messages, {
+        required: "Полето е задължително.",
+        number: "Въведете число.",
+        digits: "Въведете само цифри.",
+        maxlength: jQuery.validator.format("Въведете най-много {0} символа."),
+        range: jQuery.validator.format("Въведете стойност между {0} и {1}.")
+    });
+}

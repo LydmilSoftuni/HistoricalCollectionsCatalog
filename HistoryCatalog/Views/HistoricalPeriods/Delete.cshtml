@@ -1,0 +1,14 @@
+@model HistoricalPeriod
+@{ ViewData["Title"] = "Изтриване на исторически период"; }
+<h1>@ViewData["Title"]</h1>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="alert alert-warning">Сигурни ли сте, че искате да изтриете „@Model.Name“? Това действие е необратимо.</div>
+@if (Model.Exhibits.Count > 0)
+{
+    <p class="text-danger">Има свързани експонати (@Model.Exhibits.Count). Изтриването е блокирано, докато не бъдат преместени или изтрити.</p>
+}
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger" disabled="@(Model.Exhibits.Count > 0)">Потвърди изтриването</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+</form>

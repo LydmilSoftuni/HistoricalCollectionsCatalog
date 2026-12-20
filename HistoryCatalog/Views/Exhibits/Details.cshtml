@@ -1,0 +1,20 @@
+@model Exhibit
+@{ ViewData["Title"] = Model.Name; }
+<h1>@Model.Name</h1>
+<dl class="row">
+    
+    <dt class="col-sm-3">Описание</dt>
+    <dd class="col-sm-9 description">@(string.IsNullOrWhiteSpace(Model.Description) ? "Няма въведено описание." : Model.Description)</dd>
+    <dt class="col-sm-3">Колекция</dt>
+    <dd class="col-sm-9"><a asp-controller="Collections" asp-action="Details" asp-route-id="@Model.CollectionId">@Model.Collection.Name</a></dd>
+    <dt class="col-sm-3">Категория</dt>
+    <dd class="col-sm-9"><a asp-controller="Categories" asp-action="Details" asp-route-id="@Model.CategoryId">@Model.Category.Name</a></dd>
+    <dt class="col-sm-3">Исторически период</dt>
+    <dd class="col-sm-9"><a asp-controller="HistoricalPeriods" asp-action="Details" asp-route-id="@Model.HistoricalPeriodId">@Model.HistoricalPeriod.Name</a></dd>
+</dl>
+
+<div class="d-flex flex-wrap gap-2 mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редактиране</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Изтриване</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Към списъка</a>
+</div>
